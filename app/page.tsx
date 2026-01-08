@@ -71,7 +71,7 @@ export default function Home() {
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
           <div className="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-gray-400">Loading dashboard...</p>
+          <p className="text-gray-600">Loading dashboard...</p>
         </div>
       </div>
     );
@@ -82,7 +82,7 @@ export default function Home() {
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
           <AlertTriangle className="w-16 h-16 text-red-400 mx-auto mb-4" />
-          <p className="text-gray-400">Failed to load data</p>
+          <p className="text-gray-600">Failed to load data</p>
         </div>
       </div>
     );
@@ -95,7 +95,7 @@ export default function Home() {
         <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
           Campus Facility Dashboard
         </h1>
-        <p className="text-gray-400">
+        <p className="text-gray-600">
           Comprehensive analytics and insights from {data.totalStudents} student responses
         </p>
       </div>
@@ -135,14 +135,14 @@ export default function Home() {
 
       {/* Risk Distribution */}
       <div className="glass rounded-xl p-6">
-        <h2 className="text-xl font-semibold text-white mb-4">Risk Distribution</h2>
+        <h2 className="text-xl font-semibold text-gray-900 mb-4">Risk Distribution</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="bg-green-500/10 rounded-lg p-4 border border-green-500/20">
             <div className="flex items-center justify-between">
-              <span className="text-gray-400">Low Risk</span>
+              <span className="text-gray-600">Low Risk</span>
               <span className="text-2xl font-bold text-green-400">{data.riskDistribution.low}</span>
             </div>
-            <div className="mt-2 h-2 bg-gray-800 rounded-full overflow-hidden">
+            <div className="mt-2 h-2 bg-gray-200 rounded-full overflow-hidden">
               <div
                 className="h-full bg-green-500 transition-all duration-500"
                 style={{ width: `${(data.riskDistribution.low / data.totalStudents) * 100}%` }}
@@ -152,10 +152,10 @@ export default function Home() {
 
           <div className="bg-yellow-500/10 rounded-lg p-4 border border-yellow-500/20">
             <div className="flex items-center justify-between">
-              <span className="text-gray-400">Moderate Risk</span>
+              <span className="text-gray-600">Moderate Risk</span>
               <span className="text-2xl font-bold text-yellow-400">{data.riskDistribution.moderate}</span>
             </div>
-            <div className="mt-2 h-2 bg-gray-800 rounded-full overflow-hidden">
+            <div className="mt-2 h-2 bg-gray-200 rounded-full overflow-hidden">
               <div
                 className="h-full bg-yellow-500 transition-all duration-500"
                 style={{ width: `${(data.riskDistribution.moderate / data.totalStudents) * 100}%` }}
@@ -165,10 +165,10 @@ export default function Home() {
 
           <div className="bg-red-500/10 rounded-lg p-4 border border-red-500/20">
             <div className="flex items-center justify-between">
-              <span className="text-gray-400">High Risk</span>
+              <span className="text-gray-600">High Risk</span>
               <span className="text-2xl font-bold text-red-400">{data.riskDistribution.high}</span>
             </div>
-            <div className="mt-2 h-2 bg-gray-800 rounded-full overflow-hidden">
+            <div className="mt-2 h-2 bg-gray-200 rounded-full overflow-hidden">
               <div
                 className="h-full bg-red-500 transition-all duration-500"
                 style={{ width: `${(data.riskDistribution.high / data.totalStudents) * 100}%` }}
@@ -180,7 +180,7 @@ export default function Home() {
 
       {/* Facilities Overview */}
       <div>
-        <h2 className="text-2xl font-semibold text-white mb-6">Facilities Overview</h2>
+        <h2 className="text-2xl font-semibold text-gray-900 mb-6">Facilities Overview</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {facilityConfig.map((facility) => (
             <FacilityCard
@@ -199,16 +199,16 @@ export default function Home() {
 
       {/* Satisfaction Breakdown */}
       <div className="glass rounded-xl p-6">
-        <h2 className="text-xl font-semibold text-white mb-6">Overall Satisfaction Breakdown</h2>
+        <h2 className="text-xl font-semibold text-gray-900 mb-6">Overall Satisfaction Breakdown</h2>
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <div className="w-4 h-4 bg-green-500 rounded-full" />
-              <span className="text-gray-300">High Satisfaction</span>
+              <span className="text-gray-700">High Satisfaction</span>
             </div>
             <div className="flex items-center space-x-4">
               <span className="text-2xl font-bold text-green-400">{data.satisfactionLevels.high}</span>
-              <span className="text-sm text-gray-400">
+              <span className="text-sm text-gray-600">
                 {((data.satisfactionLevels.high / data.totalStudents) * 100).toFixed(1)}%
               </span>
             </div>
@@ -217,11 +217,11 @@ export default function Home() {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <div className="w-4 h-4 bg-yellow-500 rounded-full" />
-              <span className="text-gray-300">Medium Satisfaction</span>
+              <span className="text-gray-700">Medium Satisfaction</span>
             </div>
             <div className="flex items-center space-x-4">
               <span className="text-2xl font-bold text-yellow-400">{data.satisfactionLevels.medium}</span>
-              <span className="text-sm text-gray-400">
+              <span className="text-sm text-gray-600">
                 {((data.satisfactionLevels.medium / data.totalStudents) * 100).toFixed(1)}%
               </span>
             </div>
@@ -230,11 +230,11 @@ export default function Home() {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <div className="w-4 h-4 bg-red-500 rounded-full" />
-              <span className="text-gray-300">Low Satisfaction</span>
+              <span className="text-gray-700">Low Satisfaction</span>
             </div>
             <div className="flex items-center space-x-4">
               <span className="text-2xl font-bold text-red-400">{data.satisfactionLevels.low}</span>
-              <span className="text-sm text-gray-400">
+              <span className="text-sm text-gray-600">
                 {((data.satisfactionLevels.low / data.totalStudents) * 100).toFixed(1)}%
               </span>
             </div>

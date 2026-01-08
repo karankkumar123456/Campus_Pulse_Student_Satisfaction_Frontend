@@ -37,11 +37,11 @@ export default function StatCard({
         <div className="glass glass-hover rounded-xl p-6 group animate-in">
             <div className="flex items-start justify-between mb-4">
                 <div className="flex-1">
-                    <p className="text-sm text-gray-400 mb-1">{title}</p>
+                    <p className="text-sm text-gray-600 mb-1">{title}</p>
                     <div className="flex items-baseline space-x-2">
                         <h3 className={cn(
                             "text-3xl font-bold",
-                            rating ? getRatingColor(rating) : "text-white"
+                            rating ? getRatingColor(rating) : "text-gray-900"
                         )}>
                             {value}
                         </h3>
@@ -55,7 +55,7 @@ export default function StatCard({
                         )}
                     </div>
                     {subtitle && (
-                        <p className="text-xs text-gray-500 mt-1">{subtitle}</p>
+                        <p className="text-xs text-gray-600 mt-1">{subtitle}</p>
                     )}
                 </div>
 
@@ -71,16 +71,16 @@ export default function StatCard({
             </div>
 
             {rating !== undefined && (
-                <div className="mt-4 pt-4 border-t border-white/10">
+                <div className="mt-4 pt-4 border-t border-gray-200">
                     <div className="flex items-center justify-between text-xs">
-                        <span className="text-gray-400">Rating</span>
+                        <span className="text-gray-600">Rating</span>
                         <div className="flex items-center space-x-1">
                             {[1, 2, 3, 4, 5].map((star) => (
                                 <div
                                     key={star}
                                     className={cn(
                                         "w-2 h-2 rounded-full",
-                                        star <= rating ? getRatingBgColor(rating) : "bg-gray-700"
+                                        star <= rating ? getRatingBgColor(rating) : "bg-gray-300"
                                     )}
                                 />
                             ))}

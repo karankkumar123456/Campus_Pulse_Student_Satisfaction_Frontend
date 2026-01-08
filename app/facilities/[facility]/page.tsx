@@ -93,7 +93,7 @@ export default function FacilityPage() {
             <div className="flex items-center justify-center min-h-[60vh]">
                 <div className="text-center">
                     <div className="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-                    <p className="text-gray-400">Loading facility data...</p>
+                    <p className="text-gray-600">Loading facility data...</p>
                 </div>
             </div>
         );
@@ -104,7 +104,7 @@ export default function FacilityPage() {
             <div className="flex items-center justify-center min-h-[60vh]">
                 <div className="text-center">
                     <AlertCircle className="w-16 h-16 text-red-400 mx-auto mb-4" />
-                    <p className="text-gray-400">Failed to load facility data</p>
+                    <p className="text-gray-600">Failed to load facility data</p>
                 </div>
             </div>
         );
@@ -119,7 +119,7 @@ export default function FacilityPage() {
                 <div className="space-y-2">
                     <button
                         onClick={() => router.back()}
-                        className="flex items-center space-x-2 text-gray-400 hover:text-white transition-colors mb-4"
+                        className="flex items-center space-x-2 text-gray-600 hover:text-gray-900 transition-colors mb-4"
                     >
                         <ArrowLeft className="w-4 h-4" />
                         <span>Back to Dashboard</span>
@@ -127,7 +127,7 @@ export default function FacilityPage() {
                     <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
                         {capitalizeFirst(facility)} Analytics
                     </h1>
-                    <p className="text-gray-400">
+                    <p className="text-gray-600">
                         Detailed analysis from {data.totalResponses} student responses
                     </p>
                 </div>
@@ -136,14 +136,14 @@ export default function FacilityPage() {
                     <div className={cn("text-5xl font-bold mb-2", getRatingColor(rating))}>
                         {data.overallAverage}
                     </div>
-                    <div className="text-sm text-gray-400">Overall Rating</div>
+                    <div className="text-sm text-gray-600">Overall Rating</div>
                     <div className="flex items-center justify-center space-x-1 mt-2">
                         {[1, 2, 3, 4, 5].map((star) => (
                             <div
                                 key={star}
                                 className={cn(
                                     "w-3 h-3 rounded-full",
-                                    star <= rating ? "bg-yellow-500" : "bg-gray-700"
+                                    star <= rating ? "bg-yellow-500" : "bg-gray-300"
                                 )}
                             />
                         ))}
@@ -153,14 +153,14 @@ export default function FacilityPage() {
 
             {/* Satisfaction Distribution */}
             <div className="glass rounded-xl p-6">
-                <h2 className="text-xl font-semibold text-white mb-6">Satisfaction Distribution</h2>
+                <h2 className="text-xl font-semibold text-gray-900 mb-6">Satisfaction Distribution</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div className="text-center">
                         <div className="text-4xl font-bold text-green-400 mb-2">
                             {data.satisfactionDistribution.high}
                         </div>
-                        <div className="text-sm text-gray-400 mb-3">High Satisfaction</div>
-                        <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                        <div className="text-sm text-gray-600 mb-3">High Satisfaction</div>
+                        <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
                             <div
                                 className="h-full bg-green-500 transition-all duration-500"
                                 style={{ width: `${(data.satisfactionDistribution.high / data.totalResponses) * 100}%` }}
@@ -175,8 +175,8 @@ export default function FacilityPage() {
                         <div className="text-4xl font-bold text-yellow-400 mb-2">
                             {data.satisfactionDistribution.medium}
                         </div>
-                        <div className="text-sm text-gray-400 mb-3">Medium Satisfaction</div>
-                        <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                        <div className="text-sm text-gray-600 mb-3">Medium Satisfaction</div>
+                        <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
                             <div
                                 className="h-full bg-yellow-500 transition-all duration-500"
                                 style={{ width: `${(data.satisfactionDistribution.medium / data.totalResponses) * 100}%` }}
@@ -191,8 +191,8 @@ export default function FacilityPage() {
                         <div className="text-4xl font-bold text-red-400 mb-2">
                             {data.satisfactionDistribution.low}
                         </div>
-                        <div className="text-sm text-gray-400 mb-3">Low Satisfaction</div>
-                        <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                        <div className="text-sm text-gray-600 mb-3">Low Satisfaction</div>
+                        <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
                             <div
                                 className="h-full bg-red-500 transition-all duration-500"
                                 style={{ width: `${(data.satisfactionDistribution.low / data.totalResponses) * 100}%` }}
@@ -207,7 +207,7 @@ export default function FacilityPage() {
 
             {/* Metric Breakdown */}
             <div>
-                <h2 className="text-2xl font-semibold text-white mb-6">Metric Breakdown</h2>
+                <h2 className="text-2xl font-semibold text-gray-900 mb-6">Metric Breakdown</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {Object.entries(data.metricAverages).map(([key, value]) => {
                         const metricRating = parseFloat(value);
@@ -216,12 +216,12 @@ export default function FacilityPage() {
                         return (
                             <div key={key} className="glass rounded-xl p-6">
                                 <div className="flex items-center justify-between mb-4">
-                                    <h3 className="text-sm font-medium text-gray-400">{label}</h3>
+                                    <h3 className="text-sm font-medium text-gray-600">{label}</h3>
                                     <div className={cn("text-2xl font-bold", getRatingColor(metricRating))}>
                                         {value}
                                     </div>
                                 </div>
-                                <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                                <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
                                     <div
                                         className={cn(
                                             "h-full transition-all duration-500",
@@ -238,25 +238,25 @@ export default function FacilityPage() {
 
             {/* Department Breakdown */}
             <div className="glass rounded-xl p-6">
-                <h2 className="text-xl font-semibold text-white mb-6">Department-wise Analysis</h2>
+                <h2 className="text-xl font-semibold text-gray-900 mb-6">Department-wise Analysis</h2>
                 <div className="space-y-4">
                     {data.departmentBreakdown
                         .sort((a, b) => parseFloat(b.average) - parseFloat(a.average))
                         .map((dept) => {
                             const deptRating = parseFloat(dept.average);
                             return (
-                                <div key={dept.department} className="flex items-center justify-between p-4 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                                <div key={dept.department} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
                                     <div className="flex-1">
                                         <div className="flex items-center justify-between mb-2">
-                                            <span className="font-medium text-white">{dept.department}</span>
+                                            <span className="font-medium text-gray-900">{dept.department}</span>
                                             <div className="flex items-center space-x-4">
-                                                <span className="text-sm text-gray-400">{dept.count} students</span>
+                                                <span className="text-sm text-gray-600">{dept.count} students</span>
                                                 <span className={cn("text-xl font-bold", getRatingColor(deptRating))}>
                                                     {dept.average}
                                                 </span>
                                             </div>
                                         </div>
-                                        <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                                        <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
                                             <div
                                                 className={cn(
                                                     "h-full transition-all duration-500",
@@ -274,12 +274,12 @@ export default function FacilityPage() {
 
             {/* Rating Distribution */}
             <div className="glass rounded-xl p-6">
-                <h2 className="text-xl font-semibold text-white mb-6">Rating Distribution</h2>
+                <h2 className="text-xl font-semibold text-gray-900 mb-6">Rating Distribution</h2>
                 <div className="space-y-4">
                     {data.ratingDistribution.reverse().map((item) => (
                         <div key={item.rating} className="flex items-center space-x-4">
                             <div className="flex items-center space-x-2 w-24">
-                                <span className="text-gray-400">{item.rating}</span>
+                                <span className="text-gray-600">{item.rating}</span>
                                 <div className="flex items-center space-x-1">
                                     {[...Array(item.rating)].map((_, i) => (
                                         <div key={i} className="w-2 h-2 bg-yellow-500 rounded-full" />
@@ -287,18 +287,18 @@ export default function FacilityPage() {
                                 </div>
                             </div>
                             <div className="flex-1">
-                                <div className="h-8 bg-gray-800 rounded-lg overflow-hidden">
+                                <div className="h-8 bg-gray-200 rounded-lg overflow-hidden">
                                     <div
                                         className="h-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center px-3 transition-all duration-500"
                                         style={{ width: `${(item.count / data.totalResponses) * 100}%` }}
                                     >
                                         {item.count > 0 && (
-                                            <span className="text-xs font-medium text-white">{item.count}</span>
+                                            <span className="text-xs font-medium text-gray-900">{item.count}</span>
                                         )}
                                     </div>
                                 </div>
                             </div>
-                            <div className="text-sm text-gray-400 w-16 text-right">
+                            <div className="text-sm text-gray-600 w-16 text-right">
                                 {((item.count / data.totalResponses) * 100).toFixed(1)}%
                             </div>
                         </div>

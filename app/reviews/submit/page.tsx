@@ -70,8 +70,8 @@ export default function SubmitFeedbackPage() {
                     <div className="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
                         <CheckCircle className="w-10 h-10 text-green-400" />
                     </div>
-                    <h2 className="text-2xl font-bold text-white mb-2">Thank You!</h2>
-                    <p className="text-gray-400 mb-4">Your feedback has been submitted successfully.</p>
+                    <h2 className="text-2xl font-bold text-gray-900 mb-2">Thank You!</h2>
+                    <p className="text-gray-600 mb-4">Your feedback has been submitted successfully.</p>
                     <p className="text-sm text-gray-500">Redirecting to reviews...</p>
                 </div>
             </div>
@@ -85,20 +85,20 @@ export default function SubmitFeedbackPage() {
                 <div className="mb-8">
                     <Link
                         href="/reviews"
-                        className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-4"
+                        className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors mb-4"
                     >
                         <ArrowLeft className="w-4 h-4" />
                         Back to Reviews
                     </Link>
-                    <h1 className="text-3xl font-bold text-white mb-2">Submit Your Feedback</h1>
-                    <p className="text-gray-400">We'd love to hear your thoughts about our campus facilities</p>
+                    <h1 className="text-3xl font-bold text-gray-900 mb-2">Submit Your Feedback</h1>
+                    <p className="text-gray-600">We'd love to hear your thoughts about our campus facilities</p>
                 </div>
 
                 {/* Form */}
                 <form onSubmit={handleSubmit} className="glass p-8 rounded-xl space-y-6">
                     {/* Name Input */}
                     <div>
-                        <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">
+                        <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
                             Your Name
                         </label>
                         <input
@@ -106,14 +106,14 @@ export default function SubmitFeedbackPage() {
                             id="name"
                             value={formData.name}
                             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                            className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                            className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
                             placeholder="Enter your name"
                         />
                     </div>
 
                     {/* Rating */}
                     <div>
-                        <label className="block text-sm font-medium text-gray-300 mb-3">
+                        <label className="block text-sm font-medium text-gray-700 mb-3">
                             Rating
                         </label>
                         <div className="flex items-center gap-4">
@@ -124,7 +124,7 @@ export default function SubmitFeedbackPage() {
                                 size="lg"
                             />
                             {formData.rating > 0 && (
-                                <span className="text-gray-400">
+                                <span className="text-gray-600">
                                     {formData.rating} {formData.rating === 1 ? 'star' : 'stars'}
                                 </span>
                             )}
@@ -133,7 +133,7 @@ export default function SubmitFeedbackPage() {
 
                     {/* Feedback Textarea */}
                     <div>
-                        <label htmlFor="feedback" className="block text-sm font-medium text-gray-300 mb-2">
+                        <label htmlFor="feedback" className="block text-sm font-medium text-gray-700 mb-2">
                             Your Feedback
                         </label>
                         <textarea
@@ -141,7 +141,7 @@ export default function SubmitFeedbackPage() {
                             value={formData.feedback}
                             onChange={(e) => setFormData({ ...formData, feedback: e.target.value })}
                             rows={6}
-                            className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"
+                            className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"
                             placeholder="Share your thoughts, suggestions, or experiences..."
                         />
                     </div>

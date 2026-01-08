@@ -49,7 +49,7 @@ export default function TrendsPage() {
             <div className="flex items-center justify-center min-h-[60vh]">
                 <div className="text-center">
                     <div className="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-                    <p className="text-gray-400">Loading trends...</p>
+                    <p className="text-gray-600">Loading trends...</p>
                 </div>
             </div>
         );
@@ -60,7 +60,7 @@ export default function TrendsPage() {
             <div className="flex items-center justify-center min-h-[60vh]">
                 <div className="text-center">
                     <AlertCircle className="w-16 h-16 text-red-400 mx-auto mb-4" />
-                    <p className="text-gray-400">Failed to load trends</p>
+                    <p className="text-gray-600">Failed to load trends</p>
                 </div>
             </div>
         );
@@ -73,7 +73,7 @@ export default function TrendsPage() {
                 <h1 className="text-4xl font-bold bg-gradient-to-r from-green-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
                     Satisfaction Trends
                 </h1>
-                <p className="text-gray-400">
+                <p className="text-gray-600">
                     Year-wise satisfaction trends across all campus facilities
                 </p>
             </div>
@@ -89,8 +89,8 @@ export default function TrendsPage() {
                         <div key={yearData.year} className="glass rounded-xl p-6">
                             <div className="flex items-center justify-between mb-4">
                                 <div>
-                                    <h3 className="text-lg font-semibold text-white">{yearData.year}</h3>
-                                    <p className="text-sm text-gray-400">{yearData.count} students</p>
+                                    <h3 className="text-lg font-semibold text-gray-900">{yearData.year}</h3>
+                                    <p className="text-sm text-gray-600">{yearData.count} students</p>
                                 </div>
                                 <TrendingUp className="w-6 h-6 text-blue-400" />
                             </div>
@@ -105,7 +105,7 @@ export default function TrendsPage() {
 
             {/* Facility-wise Trends */}
             <div>
-                <h2 className="text-2xl font-semibold text-white mb-6">Facility-wise Trends</h2>
+                <h2 className="text-2xl font-semibold text-gray-900 mb-6">Facility-wise Trends</h2>
                 <div className="space-y-6">
                     {data.facilities.map((facility) => {
                         const config = facilityConfig[facility as keyof typeof facilityConfig];
@@ -115,7 +115,7 @@ export default function TrendsPage() {
                             <div key={facility} className="glass rounded-xl p-6">
                                 <div className="flex items-center space-x-3 mb-6">
                                     <Icon className={`w-6 h-6 text-${config.color}-400`} />
-                                    <h3 className="text-xl font-semibold text-white">{config.name}</h3>
+                                    <h3 className="text-xl font-semibold text-gray-900">{config.name}</h3>
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -123,14 +123,14 @@ export default function TrendsPage() {
                                         const rating = parseFloat(yearData[facility as keyof typeof yearData] as string);
 
                                         return (
-                                            <div key={yearData.year} className="bg-white/5 rounded-lg p-4">
+                                            <div key={yearData.year} className="bg-gray-50 rounded-lg p-4">
                                                 <div className="flex items-center justify-between mb-2">
-                                                    <span className="text-sm text-gray-400">{yearData.year}</span>
+                                                    <span className="text-sm text-gray-600">{yearData.year}</span>
                                                     <span className={cn("text-xl font-bold", getRatingColor(rating))}>
                                                         {yearData[facility as keyof typeof yearData]}
                                                     </span>
                                                 </div>
-                                                <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                                                <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
                                                     <div
                                                         className={cn(
                                                             "h-full transition-all duration-500",
@@ -154,19 +154,19 @@ export default function TrendsPage() {
 
             {/* Comparison Table */}
             <div className="glass rounded-xl p-6">
-                <h2 className="text-xl font-semibold text-white mb-6">Comparative Analysis</h2>
+                <h2 className="text-xl font-semibold text-gray-900 mb-6">Comparative Analysis</h2>
                 <div className="overflow-x-auto">
                     <table className="w-full">
                         <thead>
-                            <tr className="border-b border-gray-700">
-                                <th className="text-left py-3 px-4 text-gray-400 font-medium">Year</th>
-                                <th className="text-center py-3 px-4 text-gray-400 font-medium">Students</th>
+                            <tr className="border-b border-gray-300">
+                                <th className="text-left py-3 px-4 text-gray-600 font-medium">Year</th>
+                                <th className="text-center py-3 px-4 text-gray-600 font-medium">Students</th>
                                 {data.facilities.map((facility) => (
-                                    <th key={facility} className="text-center py-3 px-4 text-gray-400 font-medium capitalize">
+                                    <th key={facility} className="text-center py-3 px-4 text-gray-600 font-medium capitalize">
                                         {facility}
                                     </th>
                                 ))}
-                                <th className="text-center py-3 px-4 text-gray-400 font-medium">Average</th>
+                                <th className="text-center py-3 px-4 text-gray-600 font-medium">Average</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -176,9 +176,9 @@ export default function TrendsPage() {
                                 }, 0) / data.facilities.length;
 
                                 return (
-                                    <tr key={yearData.year} className="border-b border-gray-800 hover:bg-white/5 transition-colors">
-                                        <td className="py-3 px-4 text-white font-medium">{yearData.year}</td>
-                                        <td className="py-3 px-4 text-center text-gray-400">{yearData.count}</td>
+                                    <tr key={yearData.year} className="border-b border-gray-800 hover:bg-gray-50 transition-colors">
+                                        <td className="py-3 px-4 text-gray-900 font-medium">{yearData.year}</td>
+                                        <td className="py-3 px-4 text-center text-gray-600">{yearData.count}</td>
                                         {data.facilities.map((facility) => {
                                             const rating = parseFloat(yearData[facility as keyof typeof yearData] as string);
                                             return (

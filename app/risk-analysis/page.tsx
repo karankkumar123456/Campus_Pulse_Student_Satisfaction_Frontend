@@ -64,7 +64,7 @@ export default function RiskAnalysisPage() {
             <div className="flex items-center justify-center min-h-[60vh]">
                 <div className="text-center">
                     <div className="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-                    <p className="text-gray-400">Loading risk analysis...</p>
+                    <p className="text-gray-600">Loading risk analysis...</p>
                 </div>
             </div>
         );
@@ -75,7 +75,7 @@ export default function RiskAnalysisPage() {
             <div className="flex items-center justify-center min-h-[60vh]">
                 <div className="text-center">
                     <AlertCircle className="w-16 h-16 text-red-400 mx-auto mb-4" />
-                    <p className="text-gray-400">Failed to load risk analysis</p>
+                    <p className="text-gray-600">Failed to load risk analysis</p>
                 </div>
             </div>
         );
@@ -90,7 +90,7 @@ export default function RiskAnalysisPage() {
                 <h1 className="text-4xl font-bold bg-gradient-to-r from-red-400 via-orange-400 to-yellow-400 bg-clip-text text-transparent">
                     Risk Analysis Dashboard
                 </h1>
-                <p className="text-gray-400">
+                <p className="text-gray-600">
                     Comprehensive risk assessment and critical areas requiring attention
                 </p>
             </div>
@@ -101,11 +101,11 @@ export default function RiskAnalysisPage() {
                     <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center space-x-3">
                             <AlertTriangle className="w-6 h-6 text-red-400" />
-                            <span className="text-sm text-gray-400">High Risk</span>
+                            <span className="text-sm text-gray-600">High Risk</span>
                         </div>
                         <span className="text-4xl font-bold text-red-400">{data.summary.highRisk}</span>
                     </div>
-                    <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                    <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
                         <div
                             className="h-full bg-red-500 transition-all duration-500"
                             style={{ width: `${(data.summary.highRisk / totalStudents) * 100}%` }}
@@ -120,11 +120,11 @@ export default function RiskAnalysisPage() {
                     <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center space-x-3">
                             <AlertCircle className="w-6 h-6 text-yellow-400" />
-                            <span className="text-sm text-gray-400">Moderate Risk</span>
+                            <span className="text-sm text-gray-600">Moderate Risk</span>
                         </div>
                         <span className="text-4xl font-bold text-yellow-400">{data.summary.moderateRisk}</span>
                     </div>
-                    <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                    <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
                         <div
                             className="h-full bg-yellow-500 transition-all duration-500"
                             style={{ width: `${(data.summary.moderateRisk / totalStudents) * 100}%` }}
@@ -139,11 +139,11 @@ export default function RiskAnalysisPage() {
                     <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center space-x-3">
                             <Shield className="w-6 h-6 text-green-400" />
-                            <span className="text-sm text-gray-400">Low Risk</span>
+                            <span className="text-sm text-gray-600">Low Risk</span>
                         </div>
                         <span className="text-4xl font-bold text-green-400">{data.summary.lowRisk}</span>
                     </div>
-                    <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                    <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
                         <div
                             className="h-full bg-green-500 transition-all duration-500"
                             style={{ width: `${(data.summary.lowRisk / totalStudents) * 100}%` }}
@@ -157,7 +157,7 @@ export default function RiskAnalysisPage() {
 
             {/* Facilities with Low Scores */}
             <div className="glass rounded-xl p-6">
-                <h2 className="text-xl font-semibold text-white mb-6">Facilities with Low Satisfaction</h2>
+                <h2 className="text-xl font-semibold text-gray-900 mb-6">Facilities with Low Satisfaction</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
                     {Object.entries(data.lowScoreFacilities)
                         .sort((a, b) => b[1] - a[1])
@@ -166,13 +166,13 @@ export default function RiskAnalysisPage() {
                             const percentage = (count / totalStudents) * 100;
 
                             return (
-                                <div key={facility} className="bg-white/5 rounded-lg p-4 hover:bg-white/10 transition-colors">
+                                <div key={facility} className="bg-gray-50 rounded-lg p-4 hover:bg-gray-100 transition-colors">
                                     <div className="flex items-center space-x-3 mb-3">
                                         <Icon className="w-5 h-5 text-red-400" />
-                                        <span className="text-sm text-gray-400 capitalize">{facility}</span>
+                                        <span className="text-sm text-gray-600 capitalize">{facility}</span>
                                     </div>
                                     <div className="text-3xl font-bold text-red-400 mb-2">{count}</div>
-                                    <div className="h-2 bg-gray-800 rounded-full overflow-hidden mb-1">
+                                    <div className="h-2 bg-gray-200 rounded-full overflow-hidden mb-1">
                                         <div
                                             className="h-full bg-red-500 transition-all duration-500"
                                             style={{ width: `${percentage}%` }}
@@ -189,7 +189,7 @@ export default function RiskAnalysisPage() {
 
             {/* Department Risk Breakdown */}
             <div className="glass rounded-xl p-6">
-                <h2 className="text-xl font-semibold text-white mb-6">Department-wise Risk Distribution</h2>
+                <h2 className="text-xl font-semibold text-gray-900 mb-6">Department-wise Risk Distribution</h2>
                 <div className="space-y-4">
                     {data.departmentRisks
                         .sort((a, b) => b.high - a.high)
@@ -199,11 +199,11 @@ export default function RiskAnalysisPage() {
                             const lowPercentage = (dept.low / dept.total) * 100;
 
                             return (
-                                <div key={dept.department} className="bg-white/5 rounded-lg p-4">
+                                <div key={dept.department} className="bg-gray-50 rounded-lg p-4">
                                     <div className="flex items-center justify-between mb-3">
                                         <div>
-                                            <h3 className="font-semibold text-white">{dept.department}</h3>
-                                            <p className="text-sm text-gray-400">{dept.total} students</p>
+                                            <h3 className="font-semibold text-gray-900">{dept.department}</h3>
+                                            <p className="text-sm text-gray-600">{dept.total} students</p>
                                         </div>
                                         <div className="flex items-center space-x-4 text-sm">
                                             <div className="text-center">
@@ -220,7 +220,7 @@ export default function RiskAnalysisPage() {
                                             </div>
                                         </div>
                                     </div>
-                                    <div className="h-3 bg-gray-800 rounded-full overflow-hidden flex">
+                                    <div className="h-3 bg-gray-200 rounded-full overflow-hidden flex">
                                         {dept.high > 0 && (
                                             <div
                                                 className="bg-red-500 transition-all duration-500"
@@ -252,7 +252,7 @@ export default function RiskAnalysisPage() {
             {/* Critical Students */}
             {data.criticalStudents.length > 0 && (
                 <div className="glass rounded-xl p-6">
-                    <h2 className="text-xl font-semibold text-white mb-6 flex items-center space-x-2">
+                    <h2 className="text-xl font-semibold text-gray-900 mb-6 flex items-center space-x-2">
                         <AlertTriangle className="w-5 h-5 text-red-400" />
                         <span>Critical Students (High Risk)</span>
                     </h2>
@@ -260,18 +260,18 @@ export default function RiskAnalysisPage() {
                         {data.criticalStudents.slice(0, 12).map((student) => (
                             <div key={student.id} className="bg-red-500/10 border border-red-500/20 rounded-lg p-4">
                                 <div className="flex items-center justify-between mb-2">
-                                    <span className="font-mono text-sm text-gray-400">{student.id}</span>
+                                    <span className="font-mono text-sm text-gray-600">{student.id}</span>
                                     <span className="text-xs px-2 py-1 bg-red-500/20 text-red-400 rounded">
                                         {student.lowScoreFacilityCount} low scores
                                     </span>
                                 </div>
-                                <div className="text-white font-semibold">{student.major}</div>
-                                <div className="text-sm text-gray-400">{student.year}</div>
+                                <div className="text-gray-900 font-semibold">{student.major}</div>
+                                <div className="text-sm text-gray-600">{student.year}</div>
                             </div>
                         ))}
                     </div>
                     {data.criticalStudents.length > 12 && (
-                        <div className="mt-4 text-center text-sm text-gray-400">
+                        <div className="mt-4 text-center text-sm text-gray-600">
                             Showing 12 of {data.criticalStudents.length} critical students
                         </div>
                     )}

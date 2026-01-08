@@ -71,7 +71,7 @@ export default function DepartmentDetailPage() {
             <div className="flex items-center justify-center min-h-[60vh]">
                 <div className="text-center">
                     <div className="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-                    <p className="text-gray-400">Loading department data...</p>
+                    <p className="text-gray-600">Loading department data...</p>
                 </div>
             </div>
         );
@@ -82,7 +82,7 @@ export default function DepartmentDetailPage() {
             <div className="flex items-center justify-center min-h-[60vh]">
                 <div className="text-center">
                     <AlertTriangle className="w-16 h-16 text-red-400 mx-auto mb-4" />
-                    <p className="text-gray-400">Failed to load department data</p>
+                    <p className="text-gray-600">Failed to load department data</p>
                 </div>
             </div>
         );
@@ -96,7 +96,7 @@ export default function DepartmentDetailPage() {
             <div>
                 <button
                     onClick={() => router.back()}
-                    className="flex items-center space-x-2 text-gray-400 hover:text-white transition-colors mb-4"
+                    className="flex items-center space-x-2 text-gray-600 hover:text-gray-900 transition-colors mb-4"
                 >
                     <ArrowLeft className="w-4 h-4" />
                     <span>Back to Departments</span>
@@ -104,7 +104,7 @@ export default function DepartmentDetailPage() {
                 <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
                     {dept} Department
                 </h1>
-                <p className="text-gray-400 mt-2">
+                <p className="text-gray-600 mt-2">
                     Detailed analytics from {data.totalStudents} student responses
                 </p>
             </div>
@@ -114,15 +114,15 @@ export default function DepartmentDetailPage() {
                 <div className="glass rounded-xl p-6">
                     <div className="flex items-center space-x-3 mb-2">
                         <Users className="w-5 h-5 text-blue-400" />
-                        <span className="text-sm text-gray-400">Students</span>
+                        <span className="text-sm text-gray-600">Students</span>
                     </div>
-                    <div className="text-3xl font-bold text-white">{data.totalStudents}</div>
+                    <div className="text-3xl font-bold text-gray-900">{data.totalStudents}</div>
                 </div>
 
                 <div className="glass rounded-xl p-6">
                     <div className="flex items-center space-x-3 mb-2">
                         <GraduationCap className="w-5 h-5 text-green-400" />
-                        <span className="text-sm text-gray-400">Avg Rating</span>
+                        <span className="text-sm text-gray-600">Avg Rating</span>
                     </div>
                     <div className={cn("text-3xl font-bold", getRatingColor(avgFacilityRating))}>
                         {avgFacilityRating.toFixed(2)}
@@ -132,7 +132,7 @@ export default function DepartmentDetailPage() {
                 <div className="glass rounded-xl p-6">
                     <div className="flex items-center space-x-3 mb-2">
                         <AlertTriangle className="w-5 h-5 text-yellow-400" />
-                        <span className="text-sm text-gray-400">Needs Improvement</span>
+                        <span className="text-sm text-gray-600">Needs Improvement</span>
                     </div>
                     <div className="text-3xl font-bold text-yellow-400">{data.needsImprovement}</div>
                     <div className="text-xs text-gray-500 mt-1">
@@ -143,7 +143,7 @@ export default function DepartmentDetailPage() {
                 <div className="glass rounded-xl p-6">
                     <div className="flex items-center space-x-3 mb-2">
                         <AlertTriangle className="w-5 h-5 text-red-400" />
-                        <span className="text-sm text-gray-400">High Risk</span>
+                        <span className="text-sm text-gray-600">High Risk</span>
                     </div>
                     <div className="text-3xl font-bold text-red-400">{data.riskCounts.high}</div>
                     <div className="text-xs text-gray-500 mt-1">
@@ -154,7 +154,7 @@ export default function DepartmentDetailPage() {
 
             {/* Facility Ratings */}
             <div>
-                <h2 className="text-2xl font-semibold text-white mb-6">Facility Ratings</h2>
+                <h2 className="text-2xl font-semibold text-gray-900 mb-6">Facility Ratings</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {Object.entries(data.facilityRatings).map(([facility, rating]) => {
                         const Icon = facilityIcons[facility as keyof typeof facilityIcons];
@@ -166,13 +166,13 @@ export default function DepartmentDetailPage() {
                                 <div className="flex items-center justify-between mb-4">
                                     <div className="flex items-center space-x-3">
                                         <Icon className={`w-6 h-6 text-${color}-400`} />
-                                        <h3 className="text-lg font-semibold text-white capitalize">{facility}</h3>
+                                        <h3 className="text-lg font-semibold text-gray-900 capitalize">{facility}</h3>
                                     </div>
                                     <span className={cn("text-2xl font-bold", getRatingColor(ratingNum))}>
                                         {rating}
                                     </span>
                                 </div>
-                                <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                                <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
                                     <div
                                         className={cn(
                                             "h-full transition-all duration-500",
@@ -189,22 +189,22 @@ export default function DepartmentDetailPage() {
 
             {/* Year Distribution */}
             <div className="glass rounded-xl p-6">
-                <h2 className="text-xl font-semibold text-white mb-6">Year-wise Distribution</h2>
+                <h2 className="text-xl font-semibold text-gray-900 mb-6">Year-wise Distribution</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                     {Object.entries(data.yearDistribution)
                         .sort((a, b) => a[0].localeCompare(b[0]))
                         .map(([year, stats]) => {
                             const avgRating = parseFloat(stats.avgSatisfaction);
                             return (
-                                <div key={year} className="bg-white/5 rounded-lg p-4">
-                                    <div className="text-sm text-gray-400 mb-2">{year}</div>
+                                <div key={year} className="bg-gray-50 rounded-lg p-4">
+                                    <div className="text-sm text-gray-600 mb-2">{year}</div>
                                     <div className="flex items-center justify-between mb-2">
-                                        <span className="text-2xl font-bold text-white">{stats.count}</span>
+                                        <span className="text-2xl font-bold text-gray-900">{stats.count}</span>
                                         <span className={cn("text-lg font-semibold", getRatingColor(avgRating))}>
                                             {stats.avgSatisfaction}
                                         </span>
                                     </div>
-                                    <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                                    <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
                                         <div
                                             className={cn(
                                                 "h-full transition-all duration-500",
@@ -221,14 +221,14 @@ export default function DepartmentDetailPage() {
 
             {/* Risk Assessment */}
             <div className="glass rounded-xl p-6">
-                <h2 className="text-xl font-semibold text-white mb-6">Risk Assessment</h2>
+                <h2 className="text-xl font-semibold text-gray-900 mb-6">Risk Assessment</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div className="bg-green-500/10 rounded-lg p-6 border border-green-500/20">
                         <div className="flex items-center justify-between mb-3">
-                            <span className="text-gray-400">Low Risk</span>
+                            <span className="text-gray-600">Low Risk</span>
                             <span className="text-3xl font-bold text-green-400">{data.riskCounts.low}</span>
                         </div>
-                        <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                        <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
                             <div
                                 className="h-full bg-green-500 transition-all duration-500"
                                 style={{ width: `${(data.riskCounts.low / data.totalStudents) * 100}%` }}
@@ -241,10 +241,10 @@ export default function DepartmentDetailPage() {
 
                     <div className="bg-yellow-500/10 rounded-lg p-6 border border-yellow-500/20">
                         <div className="flex items-center justify-between mb-3">
-                            <span className="text-gray-400">Moderate Risk</span>
+                            <span className="text-gray-600">Moderate Risk</span>
                             <span className="text-3xl font-bold text-yellow-400">{data.riskCounts.moderate}</span>
                         </div>
-                        <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                        <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
                             <div
                                 className="h-full bg-yellow-500 transition-all duration-500"
                                 style={{ width: `${(data.riskCounts.moderate / data.totalStudents) * 100}%` }}
@@ -257,10 +257,10 @@ export default function DepartmentDetailPage() {
 
                     <div className="bg-red-500/10 rounded-lg p-6 border border-red-500/20">
                         <div className="flex items-center justify-between mb-3">
-                            <span className="text-gray-400">High Risk</span>
+                            <span className="text-gray-600">High Risk</span>
                             <span className="text-3xl font-bold text-red-400">{data.riskCounts.high}</span>
                         </div>
-                        <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                        <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
                             <div
                                 className="h-full bg-red-500 transition-all duration-500"
                                 style={{ width: `${(data.riskCounts.high / data.totalStudents) * 100}%` }}

@@ -43,10 +43,10 @@ export default function FacilityCard({
                             <Icon className={cn("w-6 h-6", `text-${color}-400`)} />
                         </div>
                         <div>
-                            <h3 className="text-lg font-semibold text-white group-hover:text-blue-400 transition-colors">
+                            <h3 className="text-lg font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
                                 {name}
                             </h3>
-                            <p className="text-sm text-gray-400">{totalResponses} responses</p>
+                            <p className="text-sm text-gray-600">{totalResponses} responses</p>
                         </div>
                     </div>
 
@@ -54,18 +54,18 @@ export default function FacilityCard({
                         <div className={cn("text-2xl font-bold", getRatingColor(rating))}>
                             {rating}
                         </div>
-                        <div className="text-xs text-gray-400">/ 5.0</div>
+                        <div className="text-xs text-gray-600">/ 5.0</div>
                     </div>
                 </div>
 
                 {/* Satisfaction Distribution */}
                 <div className="space-y-2">
                     <div className="flex items-center justify-between text-xs">
-                        <span className="text-gray-400">Satisfaction Distribution</span>
+                        <span className="text-gray-600">Satisfaction Distribution</span>
                     </div>
 
                     {/* Progress Bar */}
-                    <div className="h-2 bg-gray-800 rounded-full overflow-hidden flex">
+                    <div className="h-2 bg-gray-200 rounded-full overflow-hidden flex">
                         <div
                             className="bg-green-500 transition-all duration-500"
                             style={{ width: `${highPercentage}%` }}
@@ -84,7 +84,7 @@ export default function FacilityCard({
                     <div className="flex items-center justify-between text-xs">
                         <div className="flex items-center space-x-1">
                             <div className="w-2 h-2 bg-green-500 rounded-full" />
-                            <span className="text-gray-400">{satisfactionLevels.high} High</span>
+                            <span className="text-gray-600">{satisfactionLevels.high} High</span>
                         </div>
                         <div className="flex items-center space-x-1">
                             <div className="w-2 h-2 bg-yellow-500 rounded-full" />
@@ -98,10 +98,10 @@ export default function FacilityCard({
                 </div>
 
                 {/* View Details Arrow */}
-                <div className="mt-4 pt-4 border-t border-white/10 flex items-center justify-between">
-                    <span className="text-sm text-gray-400">View Details</span>
+                <div className="mt-4 pt-4 border-t border-gray-200 flex items-center justify-between">
+                    <span className="text-sm text-gray-600">View Details</span>
                     <svg
-                        className="w-4 h-4 text-gray-400 group-hover:text-blue-400 group-hover:translate-x-1 transition-all"
+                        className="w-4 h-4 text-gray-600 group-hover:text-blue-600 group-hover:translate-x-1 transition-all"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"

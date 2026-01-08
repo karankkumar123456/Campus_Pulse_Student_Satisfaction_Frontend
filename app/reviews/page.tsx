@@ -66,10 +66,11 @@ export default function ReviewsPage() {
                     <div className="flex items-center gap-3">
                         <div className="w-12 h-12 gradient-primary rounded-xl flex items-center justify-center">
                             <MessageSquare className="w-6 h-6 text-white" />
+                            <MessageSquare className="w-6 h-6 text-white" />
                         </div>
                         <div>
-                            <h1 className="text-3xl font-bold text-white">Reviews & Feedback</h1>
-                            <p className="text-gray-400">See what others are saying</p>
+                            <h1 className="text-3xl font-bold text-gray-900">Reviews & Feedback</h1>
+                            <p className="text-gray-600">See what others are saying</p>
                         </div>
                     </div>
                     <Link
@@ -86,16 +87,16 @@ export default function ReviewsPage() {
                     <div className="glass p-6 rounded-xl">
                         <div className="flex items-center gap-8">
                             <div>
-                                <p className="text-gray-400 text-sm mb-1">Average Rating</p>
+                                <p className="text-gray-600 text-sm mb-1">Average Rating</p>
                                 <div className="flex items-center gap-2">
-                                    <span className="text-3xl font-bold text-white">{getAverageRating()}</span>
+                                    <span className="text-3xl font-bold text-gray-900">{getAverageRating()}</span>
                                     <StarRating rating={Math.round(getAverageRating())} size="md" />
                                 </div>
                             </div>
-                            <div className="h-12 w-px bg-white/10" />
+                            <div className="h-12 w-px bg-gray-100" />
                             <div>
-                                <p className="text-gray-400 text-sm mb-1">Total Reviews</p>
-                                <p className="text-3xl font-bold text-white">{reviews.length}</p>
+                                <p className="text-gray-600 text-sm mb-1">Total Reviews</p>
+                                <p className="text-3xl font-bold text-gray-900">{reviews.length}</p>
                             </div>
                         </div>
                     </div>
@@ -120,8 +121,8 @@ export default function ReviewsPage() {
             {!loading && !error && reviews.length === 0 && (
                 <div className="glass p-12 rounded-xl text-center">
                     <MessageSquare className="w-16 h-16 text-gray-600 mx-auto mb-4" />
-                    <h3 className="text-xl font-semibold text-white mb-2">No reviews yet</h3>
-                    <p className="text-gray-400 mb-6">Be the first to share your feedback!</p>
+                    <h3 className="text-xl font-semibold text-gray-900 mb-2">No reviews yet</h3>
+                    <p className="text-gray-600 mb-6">Be the first to share your feedback!</p>
                     <Link
                         href="/reviews/submit"
                         className="inline-flex items-center gap-2 px-6 py-3 gradient-primary rounded-lg text-white font-medium hover:scale-105 transition-transform"
@@ -138,7 +139,7 @@ export default function ReviewsPage() {
                     {reviews.map((review) => (
                         <div
                             key={review.id}
-                            className="glass p-6 rounded-xl hover:bg-white/5 transition-all duration-300 group"
+                            className="glass p-6 rounded-xl hover:bg-gray-50 transition-all duration-300 group"
                         >
                             {/* Header */}
                             <div className="flex items-start justify-between mb-4">
@@ -147,8 +148,8 @@ export default function ReviewsPage() {
                                         <User className="w-5 h-5 text-white" />
                                     </div>
                                     <div>
-                                        <h3 className="font-semibold text-white">{review.name}</h3>
-                                        <div className="flex items-center gap-1 text-xs text-gray-400">
+                                        <h3 className="font-semibold text-gray-900">{review.name}</h3>
+                                        <div className="flex items-center gap-1 text-xs text-gray-600">
                                             <Clock className="w-3 h-3" />
                                             {formatDate(review.timestamp)}
                                         </div>
@@ -162,7 +163,7 @@ export default function ReviewsPage() {
                             </div>
 
                             {/* Feedback */}
-                            <p className="text-gray-300 text-sm leading-relaxed">
+                            <p className="text-gray-700 text-sm leading-relaxed">
                                 {review.feedback}
                             </p>
                         </div>

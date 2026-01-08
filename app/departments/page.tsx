@@ -69,7 +69,7 @@ export default function DepartmentsPage() {
             <div className="flex items-center justify-center min-h-[60vh]">
                 <div className="text-center">
                     <div className="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-                    <p className="text-gray-400">Loading departments...</p>
+                    <p className="text-gray-600">Loading departments...</p>
                 </div>
             </div>
         );
@@ -94,7 +94,7 @@ export default function DepartmentsPage() {
                 <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
                     Department Analytics
                 </h1>
-                <p className="text-gray-400">
+                <p className="text-gray-600">
                     Comparative analysis across {departments.length} departments
                 </p>
             </div>
@@ -104,15 +104,15 @@ export default function DepartmentsPage() {
                 <div className="glass rounded-xl p-6">
                     <div className="flex items-center space-x-3 mb-2">
                         <GraduationCap className="w-5 h-5 text-blue-400" />
-                        <span className="text-sm text-gray-400">Total Departments</span>
+                        <span className="text-sm text-gray-600">Total Departments</span>
                     </div>
-                    <div className="text-3xl font-bold text-white">{departments.length}</div>
+                    <div className="text-3xl font-bold text-gray-900">{departments.length}</div>
                 </div>
 
                 <div className="glass rounded-xl p-6">
                     <div className="flex items-center space-x-3 mb-2">
                         <TrendingUp className="w-5 h-5 text-green-400" />
-                        <span className="text-sm text-gray-400">Avg Satisfaction</span>
+                        <span className="text-sm text-gray-600">Avg Satisfaction</span>
                     </div>
                     <div className="text-3xl font-bold text-green-400">
                         {departmentData.length > 0
@@ -124,7 +124,7 @@ export default function DepartmentsPage() {
                 <div className="glass rounded-xl p-6">
                     <div className="flex items-center space-x-3 mb-2">
                         <Users className="w-5 h-5 text-purple-400" />
-                        <span className="text-sm text-gray-400">Total Students</span>
+                        <span className="text-sm text-gray-600">Total Students</span>
                     </div>
                     <div className="text-3xl font-bold text-purple-400">
                         {departmentData.reduce((sum, d) => sum + d.studentCount, 0)}
@@ -134,7 +134,7 @@ export default function DepartmentsPage() {
 
             {/* Department Cards */}
             <div>
-                <h2 className="text-2xl font-semibold text-white mb-6">All Departments</h2>
+                <h2 className="text-2xl font-semibold text-gray-900 mb-6">All Departments</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {departmentData.map((dept) => (
                         <div
@@ -144,8 +144,8 @@ export default function DepartmentsPage() {
                         >
                             <div className="flex items-start justify-between mb-4">
                                 <div>
-                                    <h3 className="text-xl font-bold text-white mb-1">{dept.department}</h3>
-                                    <p className="text-sm text-gray-400">{dept.studentCount} students</p>
+                                    <h3 className="text-xl font-bold text-gray-900 mb-1">{dept.department}</h3>
+                                    <p className="text-sm text-gray-600">{dept.studentCount} students</p>
                                 </div>
                                 <GraduationCap className="w-8 h-8 text-blue-400" />
                             </div>
@@ -154,12 +154,12 @@ export default function DepartmentsPage() {
                                 {/* Satisfaction Rating */}
                                 <div>
                                     <div className="flex items-center justify-between mb-2">
-                                        <span className="text-sm text-gray-400">Avg Satisfaction</span>
+                                        <span className="text-sm text-gray-600">Avg Satisfaction</span>
                                         <span className={cn("text-2xl font-bold", getRatingColor(dept.avgSatisfaction))}>
                                             {dept.avgSatisfaction}
                                         </span>
                                     </div>
-                                    <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                                    <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
                                         <div
                                             className={cn(
                                                 "h-full transition-all duration-500",
@@ -174,7 +174,7 @@ export default function DepartmentsPage() {
                                 {/* Risk Level */}
                                 <div className={cn("rounded-lg p-3 border", getRiskBgColor(dept.riskLevel))}>
                                     <div className="flex items-center justify-between">
-                                        <span className="text-sm text-gray-400">Risk Level</span>
+                                        <span className="text-sm text-gray-600">Risk Level</span>
                                         <span className={cn("text-sm font-semibold", getRiskColor(dept.riskLevel))}>
                                             {dept.riskLevel}
                                         </span>
@@ -188,26 +188,26 @@ export default function DepartmentsPage() {
 
             {/* Performance Ranking */}
             <div className="glass rounded-xl p-6">
-                <h2 className="text-xl font-semibold text-white mb-6">Performance Ranking</h2>
+                <h2 className="text-xl font-semibold text-gray-900 mb-6">Performance Ranking</h2>
                 <div className="space-y-3">
                     {departmentData.map((dept, index) => (
                         <div
                             key={dept.department}
-                            className="flex items-center justify-between p-4 bg-white/5 rounded-lg hover:bg-white/10 transition-colors"
+                            className="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
                         >
                             <div className="flex items-center space-x-4">
                                 <div className={cn(
                                     "w-8 h-8 rounded-full flex items-center justify-center font-bold",
                                     index === 0 ? "bg-yellow-500 text-gray-900" :
                                         index === 1 ? "bg-gray-400 text-gray-900" :
-                                            index === 2 ? "bg-orange-600 text-white" :
-                                                "bg-gray-700 text-gray-300"
+                                            index === 2 ? "bg-orange-600 text-gray-900" :
+                                                "bg-gray-300 text-gray-700"
                                 )}>
                                     {index + 1}
                                 </div>
                                 <div>
-                                    <div className="font-medium text-white">{dept.department}</div>
-                                    <div className="text-sm text-gray-400">{dept.studentCount} students</div>
+                                    <div className="font-medium text-gray-900">{dept.department}</div>
+                                    <div className="text-sm text-gray-600">{dept.studentCount} students</div>
                                 </div>
                             </div>
                             <div className="flex items-center space-x-4">

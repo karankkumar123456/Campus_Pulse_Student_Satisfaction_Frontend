@@ -18,7 +18,7 @@ export default function Navigation() {
     const pathname = usePathname();
 
     return (
-        <nav className="glass border-b border-white/10 sticky top-0 z-50">
+        <nav className="glass border-b border-gray-200 sticky top-0 z-50">
             <div className="container mx-auto px-4">
                 <div className="flex items-center justify-between h-16">
                     {/* Logo */}
@@ -27,10 +27,10 @@ export default function Navigation() {
                             <BarChart3 className="w-6 h-6 text-white" />
                         </div>
                         <div>
-                            <h1 className="text-xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                            <h1 className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                                 Campus Pulse
                             </h1>
-                            <p className="text-xs text-gray-400">Facility Feedback Dashboard</p>
+                            <p className="text-xs text-gray-600">Facility Feedback Dashboard</p>
                         </div>
                     </Link>
 
@@ -48,7 +48,7 @@ export default function Navigation() {
                                         'flex items-center space-x-2 px-4 py-2 rounded-lg transition-all duration-200',
                                         isActive
                                             ? 'bg-blue-500/20 text-blue-400'
-                                            : 'text-gray-400 hover:text-white hover:bg-white/5'
+                                            : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
                                     )}
                                 >
                                     <Icon className="w-4 h-4" />
@@ -61,7 +61,7 @@ export default function Navigation() {
                     {/* Stats Badge */}
                     <div className="hidden lg:flex items-center space-x-2 glass px-4 py-2 rounded-lg">
                         <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                        <span className="text-sm text-gray-400">Live Data</span>
+                        <span className="text-sm text-gray-600">Live Data</span>
                     </div>
                 </div>
 
@@ -79,7 +79,7 @@ export default function Navigation() {
                                     'flex flex-col items-center space-y-1 px-3 py-2 rounded-lg transition-all duration-200 min-w-fit',
                                     isActive
                                         ? 'bg-blue-500/20 text-blue-400'
-                                        : 'text-gray-400 hover:text-white hover:bg-white/5'
+                                        : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
                                 )}
                             >
                                 <Icon className="w-4 h-4" />

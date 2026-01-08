@@ -122,7 +122,7 @@ export default function FacilitiesPage() {
             <div className="flex items-center justify-center min-h-[60vh]">
                 <div className="text-center">
                     <div className="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-                    <p className="text-gray-400">Loading facilities...</p>
+                    <p className="text-gray-600">Loading facilities...</p>
                 </div>
             </div>
         );
@@ -133,7 +133,7 @@ export default function FacilitiesPage() {
             <div className="flex items-center justify-center min-h-[60vh]">
                 <div className="text-center">
                     <AlertCircle className="w-16 h-16 text-red-400 mx-auto mb-4" />
-                    <p className="text-gray-400">Failed to load facilities data</p>
+                    <p className="text-gray-600">Failed to load facilities data</p>
                 </div>
             </div>
         );
@@ -146,21 +146,21 @@ export default function FacilitiesPage() {
                 <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
                     Campus Facilities
                 </h1>
-                <p className="text-gray-400">
+                <p className="text-gray-600">
                     Explore detailed analytics for each campus facility from {data.totalStudents} student responses
                 </p>
             </div>
 
             {/* Overall Satisfaction Summary */}
             <div className="glass rounded-xl p-6">
-                <h2 className="text-xl font-semibold text-white mb-6">Overall Satisfaction Distribution</h2>
+                <h2 className="text-xl font-semibold text-gray-900 mb-6">Overall Satisfaction Distribution</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div className="bg-green-500/10 rounded-lg p-6 border border-green-500/20">
                         <div className="flex items-center justify-between mb-3">
-                            <span className="text-gray-400">High Satisfaction</span>
+                            <span className="text-gray-600">High Satisfaction</span>
                             <span className="text-3xl font-bold text-green-400">{data.satisfactionLevels.high}</span>
                         </div>
-                        <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                        <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
                             <div
                                 className="h-full bg-green-500 transition-all duration-500"
                                 style={{ width: `${(data.satisfactionLevels.high / data.totalStudents) * 100}%` }}
@@ -173,10 +173,10 @@ export default function FacilitiesPage() {
 
                     <div className="bg-yellow-500/10 rounded-lg p-6 border border-yellow-500/20">
                         <div className="flex items-center justify-between mb-3">
-                            <span className="text-gray-400">Medium Satisfaction</span>
+                            <span className="text-gray-600">Medium Satisfaction</span>
                             <span className="text-3xl font-bold text-yellow-400">{data.satisfactionLevels.medium}</span>
                         </div>
-                        <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                        <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
                             <div
                                 className="h-full bg-yellow-500 transition-all duration-500"
                                 style={{ width: `${(data.satisfactionLevels.medium / data.totalStudents) * 100}%` }}
@@ -189,10 +189,10 @@ export default function FacilitiesPage() {
 
                     <div className="bg-red-500/10 rounded-lg p-6 border border-red-500/20">
                         <div className="flex items-center justify-between mb-3">
-                            <span className="text-gray-400">Low Satisfaction</span>
+                            <span className="text-gray-600">Low Satisfaction</span>
                             <span className="text-3xl font-bold text-red-400">{data.satisfactionLevels.low}</span>
                         </div>
-                        <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                        <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
                             <div
                                 className="h-full bg-red-500 transition-all duration-500"
                                 style={{ width: `${(data.satisfactionLevels.low / data.totalStudents) * 100}%` }}
@@ -207,7 +207,7 @@ export default function FacilitiesPage() {
 
             {/* Facility Cards */}
             <div>
-                <h2 className="text-2xl font-semibold text-white mb-6">All Facilities</h2>
+                <h2 className="text-2xl font-semibold text-gray-900 mb-6">All Facilities</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {facilityConfig.map((facility) => {
                         const Icon = facility.icon;
@@ -229,7 +229,7 @@ export default function FacilitiesPage() {
                                 <div className="flex items-center justify-between mb-4">
                                     <div className="flex items-center space-x-3">
                                         <Icon className={cn("w-8 h-8", colors.icon)} />
-                                        <h3 className="text-xl font-bold text-white">{facility.name}</h3>
+                                        <h3 className="text-xl font-bold text-gray-900">{facility.name}</h3>
                                     </div>
                                     <div className={cn("text-3xl font-bold", getRatingColor(rating))}>
                                         {data.facilityAverages[facility.key as keyof typeof data.facilityAverages]}
@@ -237,7 +237,7 @@ export default function FacilitiesPage() {
                                 </div>
 
                                 {/* Description */}
-                                <p className="text-sm text-gray-400 mb-4">{facility.description}</p>
+                                <p className="text-sm text-gray-600 mb-4">{facility.description}</p>
 
                                 {/* Rating Bar */}
                                 <div className="mb-4">
@@ -245,7 +245,7 @@ export default function FacilitiesPage() {
                                         <span className="text-xs text-gray-500">Overall Rating</span>
                                         <span className="text-xs text-gray-500">{rating.toFixed(1)} / 5.0</span>
                                     </div>
-                                    <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                                    <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
                                         <div
                                             className={cn(
                                                 "h-full transition-all duration-500",
@@ -263,7 +263,7 @@ export default function FacilitiesPage() {
                                         {facility.metrics.map((metric) => (
                                             <span
                                                 key={metric}
-                                                className="text-xs px-2 py-1 bg-white/5 rounded text-gray-400"
+                                                className="text-xs px-2 py-1 bg-gray-50 rounded text-gray-600"
                                             >
                                                 {metric}
                                             </span>
@@ -272,8 +272,8 @@ export default function FacilitiesPage() {
                                 </div>
 
                                 {/* View Details Button */}
-                                <div className="mt-4 pt-4 border-t border-gray-700">
-                                    <div className="text-sm text-gray-400 hover:text-white transition-colors flex items-center justify-between">
+                                <div className="mt-4 pt-4 border-t border-gray-300">
+                                    <div className="text-sm text-gray-600 hover:text-gray-900 transition-colors flex items-center justify-between">
                                         <span>View detailed analytics</span>
                                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -288,7 +288,7 @@ export default function FacilitiesPage() {
 
             {/* Quick Stats */}
             <div className="glass rounded-xl p-6">
-                <h2 className="text-xl font-semibold text-white mb-6">Facility Comparison</h2>
+                <h2 className="text-xl font-semibold text-gray-900 mb-6">Facility Comparison</h2>
                 <div className="space-y-4">
                     {facilityConfig
                         .map(f => ({
@@ -303,7 +303,7 @@ export default function FacilitiesPage() {
                             return (
                                 <div
                                     key={facility.key}
-                                    className="flex items-center justify-between p-4 bg-white/5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+                                    className="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer"
                                     onClick={() => router.push(`/facilities/${facility.key}`)}
                                 >
                                     <div className="flex items-center space-x-4">
@@ -311,19 +311,19 @@ export default function FacilitiesPage() {
                                             "w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm",
                                             index === 0 ? "bg-yellow-500 text-gray-900" :
                                                 index === 1 ? "bg-gray-400 text-gray-900" :
-                                                    index === 2 ? "bg-orange-600 text-white" :
-                                                        "bg-gray-700 text-gray-300"
+                                                    index === 2 ? "bg-orange-600 text-gray-900" :
+                                                        "bg-gray-300 text-gray-700"
                                         )}>
                                             {index + 1}
                                         </div>
                                         <Icon className={cn("w-6 h-6", colors.icon)} />
                                         <div>
-                                            <div className="font-medium text-white">{facility.name}</div>
-                                            <div className="text-sm text-gray-400">{facility.description}</div>
+                                            <div className="font-medium text-gray-900">{facility.name}</div>
+                                            <div className="text-sm text-gray-600">{facility.description}</div>
                                         </div>
                                     </div>
                                     <div className="flex items-center space-x-4">
-                                        <div className="w-32 h-2 bg-gray-800 rounded-full overflow-hidden">
+                                        <div className="w-32 h-2 bg-gray-200 rounded-full overflow-hidden">
                                             <div
                                                 className={cn(
                                                     "h-full transition-all duration-500",
